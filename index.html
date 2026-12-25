@@ -221,6 +221,7 @@ details.faq p{padding:0 18px 16px;color:#5b4a45;font-size:15px}
 .field2[hidden],.sheet[hidden],.wait[hidden],.opts[hidden],.srch[hidden]{display:none}
 .crs{display:flex;gap:8px}.crs button{flex:1;min-height:48px;border-radius:999px;border:1px solid rgba(106,68,63,.25);background:var(--cream);font:500 16px var(--sans);color:inherit}.crs .plus{flex:1.2}.f-m{margin-top:8px;width:100%}
 .crs button.on{background:var(--vert,#41554A);color:#fff;border-color:var(--vert,#41554A)}
+.legal{background:var(--cream);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:8px}.legal h3{font:400 22px var(--serif);margin:10px 0 0}.legal p,.legal li{font-size:15px;margin:0}.legal ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}.note a{color:inherit;text-decoration:underline}
 .sheet h3,.wait h3{margin:0;font:400 24px var(--serif)}
 .err{color:#9A4F60;font-size:14px;margin:0}
 .soon{font:600 10px var(--sans);letter-spacing:.16em;background:var(--rose);color:var(--mauve);border-radius:999px;padding:3px 9px;margin-right:6px;text-transform:uppercase}
@@ -314,6 +315,33 @@ details.faq p{padding:0 18px 16px;color:#5b4a45;font-size:15px}
 </section>
 
 <!-- RESERVER -->
+<section class="view" id="v-confidentialite" aria-label="Confidentialité">
+  <h2 class="kick" style="font-family:var(--sans)">Tes données, en clair</h2>
+  <p class="lead">Ce que nous gardons, pourquoi, et comment tu gardes la main.</p>
+  <div class="legal">
+    <h3>Qui est responsable ?</h3>
+    <p>MAM•MAN•ZEN (SASU), Nice, représentée par Nadia, fondatrice. Contact : mam.man.zen@gmail.com</p>
+    <h3>Ce que nous recueillons</h3>
+    <p>Pour l’inscription : prénom, nom, e-mail, téléphone, activité et ville, ce que tu proposes, ce que tu cherches, ton point fort, ce qui te bloque, à qui tu t’adresses. Pour l’entraide : prénom, e-mail, l’aide demandée, le jour, l’heure et les Cristaux.</p>
+    <h3>Pourquoi, et sur quelle base</h3>
+    <ul>
+      <li>Organiser l’événement, composer ton cercle et te contacter : pour répondre à ta demande d’inscription.</li>
+      <li>Partager ton prénom et ton activité avec les personnes de ton cercle : seulement parce que tu as coché la case.</li>
+      <li>Mettre en relation pour l’entraide : pour répondre à ta demande.</li>
+      <li>Newsletter et aides par e-mail : seulement si tu as coché la case (facultative). Tu peux te désinscrire à tout moment.</li>
+    </ul>
+    <h3>Qui y a accès</h3>
+    <p>Nadia, et les personnes de ton cercle pour ton seul prénom et ton activité. Nous ne vendons pas tes données. Nous utilisons des services techniques : Google (formulaires et tableau de réponses), GitHub (hébergement de cette page) et un assistant d’intelligence artificielle (Claude, Anthropic) qui aide à proposer des cercles. Une personne valide toujours le résultat : aucune décision n’est prise seulement par une machine. Certains de ces services sont situés hors de l’Union européenne, avec les garanties prévues par la loi.</p>
+    <h3>Combien de temps</h3>
+    <p>Les données d’inscription et d’entraide sont gardées 12 mois après l’édition, puis effacées. Pour la newsletter : jusqu’à ta désinscription.</p>
+    <h3>Cookies</h3>
+    <p>Cette page n’utilise aucun cookie de suivi ni de publicité. Elle garde seulement sur ton appareil ton e-mail et ton prénom, pour t’éviter de t’inscrire deux fois et préremplir tes demandes d’entraide.</p>
+    <h3>Tes droits</h3>
+    <p>Tu peux demander à voir, corriger ou effacer tes données, ou retirer ton accord, en écrivant à mam.man.zen@gmail.com. Si la réponse ne te convient pas, tu peux saisir la CNIL (cnil.fr).</p>
+  </div>
+  <button class="btn soft" type="button" data-go="reserver">Retour</button>
+</section>
+
 <section class="view" id="v-reserver" aria-label="Je réserve ma place">
   <div class="form" id="inscription">
     <h2>Je réserve <em>ma place</em></h2>
@@ -363,6 +391,7 @@ details.faq p{padding:0 18px 16px;color:#5b4a45;font-size:15px}
       <div class="field"><label for="cible">À qui je m’adresse</label><input type="text" id="cible" placeholder="Des femmes qui veulent se ressourcer"></div>
       <label class="check" for="news"><input type="checkbox" id="news"><span>Je veux recevoir la newsletter et les aides par e-mail. <small>(facultatif)</small></span></label>
       <label class="check" for="accord"><input type="checkbox" id="accord"><span>J’accepte que mon prénom et mon activité soient partagés avec mon cercle.</span></label>
+      <p class="note">Tes données servent à organiser l’événement et à composer ton cercle. <a href="#confidentialite" data-go="confidentialite">En savoir plus</a></p>
       <p class="err" id="erreur" role="alert" hidden></p>
       <div class="nav"><button type="button" class="btn back" data-fs="3">Retour</button><button type="button" class="btn" id="envoyer">Je m’inscris</button></div>
     </div>
@@ -521,7 +550,7 @@ details.faq p{padding:0 18px 16px;color:#5b4a45;font-size:15px}
   ];
   var AIDE='https://docs.google.com/forms/d/e/1FAIpQLSdiaYyXyCgMsrzesdCpiLCLUwwMLmXGM4X1HSuc4l524-HPGg/formResponse';
   function buildAide(c){
-    c.innerHTML='<div class="opts"></div><div class="sheet" hidden><h3></h3><p class="note"></p><div class="field2"><label>Mon prénom</label><input type="text" class="f-p" autocomplete="given-name"></div><div class="field2"><label>Mon e-mail</label><input type="email" class="f-e" autocomplete="email" inputmode="email"></div><div class="field2"><label>Jour</label><input type="date" class="f-d"></div><div class="field2"><label>Heure</label><input type="time" class="f-h" value="14:00"></div><div class="field2"><label>Cristaux que tu offres</label><div class="crs"><button type="button" data-c="15">15</button><button type="button" data-c="30">30</button><button type="button" data-c="60">60</button><button type="button" data-c="0" class="plus">Plus</button></div><input type="number" class="f-m" min="75" step="15" inputmode="numeric" placeholder="Combien de Cristaux ? (ex. 120)" hidden><p class="note">1 Cristal = 1 minute</p><input type="hidden" class="f-c"></div><p class="err" hidden>Choisis un jour.</p><button class="btn" type="button">Envoyer ma demande</button><button class="btn soft back" type="button">Retour</button></div><div class="wait" hidden><h3>Demande enregistrée ✓</h3><p class="w-t"></p><p>On cherche une personne pour t’aider. Tu seras prévenue par e-mail.</p><button class="btn soft again" type="button">Nouvelle demande</button></div>';
+    c.innerHTML='<div class="opts"></div><div class="sheet" hidden><h3></h3><p class="note"></p><div class="field2"><label>Mon prénom</label><input type="text" class="f-p" autocomplete="given-name"></div><div class="field2"><label>Mon e-mail</label><input type="email" class="f-e" autocomplete="email" inputmode="email"></div><div class="field2"><label>Jour</label><input type="date" class="f-d"></div><div class="field2"><label>Heure</label><input type="time" class="f-h" value="14:00"></div><div class="field2"><label>Cristaux que tu offres</label><div class="crs"><button type="button" data-c="15">15</button><button type="button" data-c="30">30</button><button type="button" data-c="60">60</button><button type="button" data-c="0" class="plus">Plus</button></div><input type="number" class="f-m" min="75" step="15" inputmode="numeric" placeholder="Combien de Cristaux ? (ex. 120)" hidden><p class="note">1 Cristal = 1 minute</p><input type="hidden" class="f-c"></div><p class="note">Ton prénom et ton e-mail servent à te mettre en relation. <a href="#confidentialite" data-go="confidentialite">Confidentialité</a></p><p class="err" hidden>Choisis un jour.</p><button class="btn" type="button">Envoyer ma demande</button><button class="btn soft back" type="button">Retour</button></div><div class="wait" hidden><h3>Demande enregistrée ✓</h3><p class="w-t"></p><p>On cherche une personne pour t’aider. Tu seras prévenue par e-mail.</p><button class="btn soft again" type="button">Nouvelle demande</button></div>';
     var o=c.querySelector('.opts'),sh=c.querySelector('.sheet'),w=c.querySelector('.wait'),cur=null;
     REQ.forEach(function(r){var b=document.createElement('button');b.type='button';b.className='opt'+(r[3]?' mine':'');b.innerHTML='<span></span><em>Demander ›</em>';b.firstChild.textContent=r[0];b.addEventListener('click',function(){open(r)});o.appendChild(b)});
     var fm=sh.querySelector('.f-m');function setC(v){fm.hidden=true;fm.value='';sh.querySelector('.f-c').value=v;sh.querySelectorAll('.crs button').forEach(function(b){b.classList.toggle('on',+b.dataset.c===v&&v>0)})}
