@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Entre nous, entrepreneurs</title>
+<meta name="theme-color" content="#F3D5CF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Entre nous">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="icon" type="image/png" href="img/icon-192.png">
+
+<meta name="description" content="Pose ton projet sur la table. Un cercle de 3 ou 4 personnes t'écoute et t'aide à avancer. Première édition offerte, à Nice.">
+<meta property="og:title" content="Entre nous, entrepreneurs : pose ton projet sur la table">
+<meta property="og:description" content="Un cercle de 3 ou 4 personnes t'écoute et t'aide à avancer. Première édition offerte.">
+<style>
+:root{--blush:#F3D5CF;--pale:#F6E2DD;--rose:#E5B7AE;--terra:#CD907F;--mauve:#6A443F;--ink:#3E362E;--cream:#F5F1EA;--sauge:#D9E4DD;--sauge-line:#B9CDBF;--serif:"Tinos","Times New Roman",Times,serif;--sans:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--blush);color:var(--ink);font:16px/1.55 var(--sans);min-height:100vh}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(120% 60% at 50% 0,var(--pale),transparent 70%);pointer-events:none;z-index:-1}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.1;text-wrap:balance;color:var(--ink)}
+h1 em,h2 em,h3 em{font-style:italic;color:var(--mauve)}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--mauve);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* barre du haut */
+.top{position:sticky;top:0;z-index:30;background:rgba(243,213,207,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(106,68,63,.12)}
+.top-in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.logo{width:42px;height:42px;border-radius:50%;display:block;flex:none;box-shadow:0 2px 8px rgba(106,68,63,.18)}
+.ttl{flex:1;min-width:0;line-height:1.15;background:none;border:0;text-align:left;padding:0}
+.ttl small{display:block;font-size:10px;letter-spacing:.3em;font-weight:500;color:var(--mauve)}
+.ttl span{font:400 20px var(--serif)}.ttl span i{color:var(--mauve)}
+.burger{width:46px;height:46px;border-radius:50%;border:1px solid rgba(106,68,63,.3);background:var(--cream);display:grid;place-items:center;flex:none}
+.burger svg{width:20px;height:20px;stroke:var(--mauve);stroke-width:2;fill:none;stroke-linecap:round;transition:transform .3s}
+.burger[aria-expanded=true] svg{transform:rotate(90deg)}
+.menu{max-width:560px;margin:0 auto;overflow:hidden;max-height:0;transition:max-height .45s ease}
+.menu.open{max-height:520px}
+.menu ul{list-style:none;margin:0;padding:6px 16px 16px;display:flex;flex-direction:column;gap:6px}
+.menu button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;background:var(--cream);border:1px solid rgba(106,68,63,.14);border-radius:16px;padding:14px 18px;min-height:54px;font:400 20px var(--serif)}
+.menu button::after{content:"›";color:var(--mauve);font:300 24px var(--sans)}
+.menu button[aria-current=page]{background:var(--mauve);color:var(--cream);border-color:var(--mauve)}
+.menu button[aria-current=page]::after{color:var(--rose)}
+.menu .pro{border-color:var(--terra)}
+.menu .pro b{font:600 10px var(--sans);letter-spacing:.18em;background:var(--rose);color:var(--mauve);border-radius:999px;padding:3px 9px;margin-left:8px;vertical-align:middle}
+.shade{position:fixed;inset:0;background:rgba(62,54,46,.25);opacity:0;pointer-events:none;transition:opacity .3s;z-index:20}
+.shade.on{opacity:1;pointer-events:auto}
+
+/* pages */
+main{max-width:560px;margin:0 auto;padding:22px 16px 110px}
+.view{display:none;flex-direction:column;gap:24px;animation:in .45s ease both}
+.view.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.kick{font-size:11px;letter-spacing:.3em;font-weight:500;color:var(--mauve);text-align:center;text-transform:uppercase}
+.lead{color:#5b4a45;text-align:center;font-size:16px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:999px;background:var(--mauve);color:var(--cream);border:0;padding:12px 28px;font:500 16px var(--sans);letter-spacing:.03em;text-decoration:none;width:100%;box-shadow:0 10px 24px rgba(106,68,63,.22);transition:transform .2s}
+.btn:active{transform:scale(.98)}
+.btn.soft{background:transparent;color:var(--mauve);border:1px solid var(--mauve);box-shadow:none}
+.photo{margin:0;border-radius:26px;overflow:hidden;box-shadow:0 20px 44px rgba(106,68,63,.2);background:var(--rose);position:relative}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+
+/* accueil */
+.hero{display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center;padding-top:6px}
+.hero h1{font-size:clamp(38px,11vw,54px);letter-spacing:-.01em}
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pills span{border:1px solid rgba(106,68,63,.35);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--mauve)}
+.tiles{display:flex;flex-direction:column;gap:10px}
+.tile{display:flex;align-items:center;gap:14px;text-align:left;width:100%;background:var(--cream);border:1px solid rgba(106,68,63,.12);border-radius:20px;padding:10px 16px 10px 10px;min-height:84px;box-shadow:0 6px 18px rgba(106,68,63,.08);transition:transform .2s}
+.tile:active{transform:scale(.985)}
+.tile img{width:64px;height:64px;border-radius:14px;object-fit:cover;flex:none}
+.tile b{display:block;font:400 21px var(--serif)}
+.tile span{display:block;font-size:13.5px;color:#5b4a45;line-height:1.35}
+.tile::after{content:"›";margin-left:auto;color:var(--mauve);font:300 26px var(--sans)}
+
+/* ton moment */
+.stepper{display:flex;flex-direction:column;gap:16px}
+.stepper .photo img{transition:opacity .35s}
+.stepper .photo img.sw{opacity:0}
+.bubble{position:absolute;left:14px;top:14px;width:38px;height:38px;border-radius:50%;background:var(--cream);color:var(--mauve);display:grid;place-items:center;font:italic 400 22px var(--serif);box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.stext{text-align:center;display:flex;flex-direction:column;gap:8px;min-height:130px}
+.stext h2{font-size:30px}
+.dots{display:flex;gap:8px;justify-content:center}
+.dots button{width:11px;height:11px;border-radius:50%;border:0;background:rgba(106,68,63,.25);padding:0;position:relative;transition:all .3s}
+.dots button::before{content:"";position:absolute;inset:-14px -6px}
+.dots button[aria-current=true]{background:var(--mauve);width:30px;border-radius:8px}
+.snav{display:flex;gap:10px}
+.snav .btn{box-shadow:none}
+
+/* cercle */
+.chain{list-style:none;margin:0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:18px;border-left:1px solid var(--terra)}
+.chain li{position:relative;display:flex;flex-direction:column;gap:2px;opacity:0;transform:translateY(8px);transition:opacity .7s ease,transform .7s ease}
+.chain li.in{opacity:1;transform:none}
+.chain li::before{content:"";position:absolute;left:-26px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--mauve)}
+.chain b{font:italic 400 22px var(--serif)}
+.chain span{color:#5b4a45}
+.card{background:var(--cream);border:1px solid rgba(106,68,63,.12);border-radius:22px;padding:22px 20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 18px rgba(106,68,63,.08)}
+.card h3{font-size:25px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--sauge);border:1px solid var(--sauge-line);border-radius:999px;padding:7px 14px;font-size:14px}
+.quote{font:italic 400 21px/1.3 var(--serif);color:var(--mauve);text-align:center;padding:4px 8px}
+
+/* acces pro */
+.pro-hero{background:var(--mauve);color:var(--cream);border-radius:26px;padding:28px 22px;display:flex;flex-direction:column;gap:14px;text-align:center;box-shadow:0 20px 44px rgba(106,68,63,.28)}
+.pro-hero h2{color:var(--cream);font-size:34px}.pro-hero h2 em{color:var(--rose)}
+.pro-hero p{color:#EBDCD6}
+.pro-hero .btn{background:var(--rose);color:var(--mauve);box-shadow:none}
+
+/* formulaire */
+.form{background:var(--mauve);color:var(--cream);border-radius:26px;padding:28px 18px;display:flex;flex-direction:column;gap:18px;box-shadow:0 20px 44px rgba(106,68,63,.28)}
+.form h2{color:var(--cream);text-align:center;font-size:32px}.form h2 em{color:var(--rose)}
+.bar{height:4px;background:rgba(245,241,234,.22);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:25%;background:var(--rose);transition:width .35s}
+.step{display:flex;flex-direction:column;gap:14px}
+.step[hidden],.res[hidden]{display:none}
+.step legend,.step>label.q{font:italic 400 22px var(--serif);padding:0}
+fieldset{border:0;margin:0;padding:0;min-width:0;display:flex;flex-direction:column;gap:12px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt span{display:block;border:1px solid rgba(245,241,234,.45);border-radius:999px;padding:11px 18px;min-height:46px;font-size:15px}
+.opt input:checked+span{background:var(--rose);color:var(--mauve);border-color:var(--rose);font-weight:500}
+.opt input:checked+span::before{content:"✓ "}
+.opt input:focus-visible+span{outline:3px solid var(--cream);outline-offset:2px}
+.big .opt span{border-radius:18px;padding:15px 18px;font-size:17px}
+.big small{display:block;font-weight:300;font-size:13.5px;margin-top:2px}
+.form input[type=text]{font:inherit;color:var(--ink);background:var(--cream);border:0;border-radius:14px;padding:13px 16px;min-height:50px;width:100%}
+.field{display:flex;flex-direction:column;gap:5px;font-size:14px}
+.nav{display:flex;gap:10px}
+.nav .btn{background:var(--rose);color:var(--mauve);box-shadow:none}
+.nav .btn.back{flex:0 0 auto;width:auto;background:transparent;color:var(--cream);border:1px solid rgba(245,241,234,.45)}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:14px}
+.check input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--rose)}
+.note{margin:0;font-size:14px;color:var(--mauve)}.note[hidden]{display:none}
+.err{background:var(--cream);color:#9B1C1C;border-radius:10px;padding:8px 12px;font-size:14px;font-weight:500}
+.err[hidden]{display:none}
+.res{display:flex;flex-direction:column;gap:12px;text-align:center}
+.res h3{color:var(--cream);font-size:28px}
+.res .btn{background:var(--sauge);color:var(--ink)}
+
+details.faq{background:var(--cream);border-radius:16px;border:1px solid rgba(106,68,63,.12)}
+details.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;min-height:54px;font:400 19px var(--serif)}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";font:300 26px var(--sans);color:var(--mauve)}
+details.faq[open] summary::after{content:"–"}
+details.faq p{padding:0 18px 16px;color:#5b4a45;font-size:15px}
+.foot{font-size:11.5px;letter-spacing:.08em;color:var(--mauve);text-align:center}
+
+/* barre du bas */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:25;background:rgba(245,241,234,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(106,68,63,.15);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar ul{list-style:none;margin:0 auto;padding:6px 8px;max-width:560px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.tabbar button{width:100%;min-height:54px;border:0;background:none;border-radius:16px;font:500 11px var(--sans);letter-spacing:.06em;color:#7a6560;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.tabbar svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button[aria-current=page]{color:var(--mauve);background:var(--pale);font-weight:600}
+/* vert */
+:root{--vert:#41554A;--vert-pale:#E4F0E1;--vert-line:#B9D6B4}
+.btn{background:var(--vert);box-shadow:0 10px 24px rgba(65,85,74,.25)}
+.btn.soft{background:transparent;color:var(--vert);border-color:var(--vert);box-shadow:none}
+.form,.pro-hero{background:var(--vert);box-shadow:0 20px 44px rgba(65,85,74,.3)}
+.pro-hero .btn,.nav .btn{background:var(--vert-pale);color:var(--vert)}
+.nav .btn.back{background:transparent;color:var(--cream)}
+.pro-hero p,.form p{color:#DCEBDD}
+.pro-hero h2 em,.form h2 em,.res h3{color:var(--vert-line)}
+.form legend{color:var(--cream)}
+.bar i{background:var(--vert-line)}
+.opt input:checked+span{background:var(--vert-pale);color:var(--vert);border-color:var(--vert-pale)}
+.res .btn{background:var(--vert-pale);color:var(--vert)}
+.menu button[aria-current=page]{background:var(--vert);border-color:var(--vert)}
+.menu button[aria-current=page]::after{color:var(--vert-line)}
+.dots button[aria-current=true]{background:var(--vert)}
+.chips span{background:var(--vert-pale);border-color:var(--vert-line);color:var(--vert)}
+.chain li::before{background:var(--vert)}
+.chain{border-left-color:var(--vert-line)}
+.menu .pro{border-color:var(--vert-line)}
+.menu .pro b{background:var(--vert-pale);color:var(--vert)}
+.pro-hero .kick{color:var(--vert-line)!important}
+.tabbar button[aria-current=page]{color:var(--vert);background:var(--vert-pale)}
+.check input{accent-color:var(--vert-line)}
+
+.sel{display:block}
+.sel select{width:100%;min-height:54px;border-radius:999px;border:1px solid var(--vert);background:var(--cream);color:var(--vert);font:400 20px var(--serif);padding:0 22px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' fill='none' stroke='%2341554A' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M2 2l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 22px center}
+.ppanel{display:none;flex-direction:column;gap:14px}
+.ppanel.on{display:flex}
+.req{background:var(--cream);border:1px solid rgba(106,68,63,.12);border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:4px;box-shadow:0 6px 18px rgba(106,68,63,.08)}
+.req b{font:400 20px/1.2 var(--serif)}
+.req span{font-size:12px;letter-spacing:.06em;color:var(--mauve)}
+.req small{font-size:13px;color:#5b4a45}
+.mini{align-self:flex-start;margin-top:8px;min-height:44px;border-radius:999px;border:1px solid var(--vert);background:transparent;color:var(--vert);padding:8px 20px;font:500 14px var(--sans)}
+.mini:disabled{background:var(--vert-pale);border-color:var(--vert-pale)}
+.taken-msg{background:var(--vert-pale);color:var(--vert);border-radius:14px;padding:12px 16px;font-size:14.5px}
+.form .taken-msg{margin:0}
+.opt.off{opacity:.55}
+.opt.off input{cursor:not-allowed}
+.btn[hidden]{display:none}
+
+.dd{position:relative}
+.dd-btn{width:100%;min-height:54px;border-radius:999px;border:1px solid var(--vert);background:var(--cream);color:var(--vert);font:400 20px var(--serif);padding:0 22px;text-align:left;display:flex;align-items:center;justify-content:space-between}
+.dd-btn::after{content:"";width:10px;height:10px;border-right:2px solid var(--vert);border-bottom:2px solid var(--vert);transform:rotate(45deg);margin-top:-4px;transition:transform .2s}
+.dd-btn[aria-expanded=true]::after{transform:rotate(-135deg);margin-top:4px}
+.dd-list{list-style:none;margin:8px 0 0;padding:6px;background:var(--cream);border:1px solid var(--vert-line);border-radius:22px;display:flex;flex-direction:column;gap:4px;box-shadow:0 10px 24px rgba(65,85,74,.15)}
+.dd-list[hidden]{display:none}
+.dd-list button{width:100%;min-height:50px;border:0;background:none;border-radius:16px;font:400 19px var(--serif);text-align:left;padding:0 16px;color:var(--ink)}
+.dd-list button[aria-current=true]{background:var(--vert-pale);color:var(--vert)}
+.ppanel:not([hidden]){display:flex}
+.ppanel[hidden]{display:none}
+.field2{display:flex;flex-direction:column;gap:5px;font-size:14px}
+.field2 input{font:inherit;border:1px solid rgba(106,68,63,.25);border-radius:14px;padding:12px 14px;min-height:50px;background:#fff;color:var(--ink);width:100%}
+.req .cr{align-self:flex-start;font:600 12px var(--sans);letter-spacing:.08em;background:var(--vert-pale);color:var(--vert);border-radius:999px;padding:4px 12px;margin-top:2px}
+.pick{display:flex;gap:10px;margin:4px 0}.pick label{flex:1;display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mauve)}.pick input,.pick select{font:inherit;font-size:15px;border:1px solid rgba(106,68,63,.25);border-radius:12px;padding:8px 10px;min-height:44px;background:#fff;color:var(--ink);width:100%}
+.srch{width:100%;min-height:54px;border-radius:999px;border:1px solid var(--vert);background:#fff;font:inherit;font-size:16px;padding:0 22px;color:var(--ink)}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:52px;text-align:left;background:var(--cream);border:1px solid rgba(106,68,63,.18);border-radius:18px;padding:0 18px;font:400 18px var(--serif);color:var(--ink)}
+.opt em{font:600 12px var(--sans);font-style:normal;color:var(--vert);white-space:nowrap}
+.opt.mine{background:var(--vert-pale);color:var(--vert);border-color:var(--vert-line)}
+.sheet,.wait{background:var(--cream);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.field2[hidden],.sheet[hidden],.wait[hidden],.opts[hidden],.srch[hidden]{display:none}
+.sheet h3,.wait h3{margin:0;font:400 24px var(--serif)}
+.err{color:#9A4F60;font-size:14px;margin:0}
+.soon{font:600 10px var(--sans);letter-spacing:.16em;background:var(--rose);color:var(--mauve);border-radius:999px;padding:3px 9px;margin-right:6px;text-transform:uppercase}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <img class="logo" src="img/logo.jpg" alt="MAM•MAN•ZEN, d'une femme à l'autre" width="42" height="42">
+    <button class="ttl" data-go="accueil" aria-label="Retour à l'accueil"><small>MAM·MAN·ZEN</small><span>Entre nous, <i>entrepreneurs</i></span></button>
+  </div>
+</header>
+
+<main>
+
+<!-- ACCUEIL -->
+<section class="view on" id="v-accueil" aria-label="Accueil">
+  <div class="hero">
+    <p class="kick">Entre nous, entrepreneurs · Nice</p>
+    <h1>Pose ton projet <em>sur la table</em></h1>
+    <p class="lead">Une table. Des personnes qui t’écoutent. Et tu repars avec des idées pour avancer.</p>
+    <div class="pills"><span>Première édition offerte</span><span>Date à venir</span><span>Nice centre</span><span>3 h</span><span>10 places</span></div>
+  </div>
+  <figure class="photo"><img src="img/parle.jpg" alt="Une entrepreneure présente son projet autour d'une table, les autres l'écoutent en souriant" width="1400" height="933" fetchpriority="high"></figure>
+  <button class="btn" data-go="reserver">Je réserve ma place</button>
+  <div class="tiles">
+    <button class="tile" data-go="moment"><img src="img/ecoute.jpg" alt="" width="64" height="64"><div><b>Ton moment</b><span>3 minutes pour présenter ton projet</span></div></button>
+    <button class="tile" data-go="cercle"><img src="img/idees.jpg" alt="" width="64" height="64"><div><b>Ton cercle</b><span>3 ou 4 personnes choisies pour toi</span></div></button>
+    <button class="tile" data-go="entraide"><img src="img/repars.jpg" alt="" width="64" height="64"><div><b>Entraide</b><span>Entre deux rencontres, on s’entraide</span></div></button>
+  </div>
+</section>
+
+<!-- TON MOMENT -->
+<section class="view" id="v-moment" aria-label="Ton moment">
+  <h2 class="kick" style="font-family:var(--sans)">Comment ça se passe</h2>
+  <div class="stepper" id="stepper">
+    <figure class="photo"><span class="bubble" id="sb">1</span><img id="simg" src="img/parle.jpg" alt="" width="1400" height="933"></figure>
+    <div class="stext" aria-live="polite"><h2 id="sh"></h2><p class="lead" id="sp"></p></div>
+    <div class="dots" id="sdots" role="group" aria-label="Étapes"></div>
+    <div class="snav"><button class="btn soft" id="sprev">Retour</button><button class="btn" id="snext">Suivant</button></div>
+  </div>
+  <button class="btn soft" data-go="cercle" type="button">Voir un exemple de cercle</button>
+</section>
+
+<!-- TON CERCLE -->
+<section class="view" id="v-cercle" aria-label="Ton cercle">
+  <div class="hero"><h2 style="font-size:clamp(34px,10vw,46px)">Un cercle <em>composé pour toi</em></h2>
+  <p class="lead">Tu ne choisis pas. Nous composons ton cercle pour que les savoir-faire s’enchaînent.</p></div>
+  <div class="card">
+    <h3>Un exemple</h3>
+    <p>Une esthéticienne n’a encore ni photos, ni vidéo, ni flyer. Voici son cercle :</p>
+    <ol class="chain" id="chain">
+      <li><b>Léa, photographe</b><span>Des photos pour son site et sa carte de visite.</span></li>
+      <li><b>Inès, community manager</b><span>Un avant / après en vidéo, avec un lien cliquable pour réserver.</span></li>
+      <li><b>Sara, graphiste</b><span>Un flyer simple pour sa carte cadeau.</span></li>
+    </ol>
+    <p class="quote">Des photos, une vidéo, un flyer : un chemin logique pour trouver des clientes.</p>
+    <p><b>Ce qui les rapproche :</b> elles servent toutes la même idée, rendre l’activité visible, et leurs savoir-faire s’enchaînent.</p>
+  </div>
+  <div class="card">
+    <h3>Un autre exemple</h3>
+    <p>Une coach de groupe rencontre une agence de voyage et une photographe.</p>
+    <p class="quote">Ensemble, elles imaginent une retraite bien-être.</p>
+    <p><b>Ce qui les rapproche :</b> toutes accompagnent des femmes qui veulent se ressourcer. On te l’explique sur place.</p>
+  </div>
+  <div class="card">
+    <h3>Les idées du cercle</h3>
+    <p>Le cercle réfléchit à ce qui peut faire avancer ton projet.</p>
+    <div class="chips"><span>Achats groupés</span><span>Salle partagée</span><span>Binôme d’objectifs</span><span>Test croisé de ton offre</span><span>Mises en relation</span></div>
+  </div>
+  <div class="card">
+    <h3>Ça dépend de toi</h3>
+    <p>Un site, une graphiste, une clientèle… on part de ce que tu as déjà. Même quand ça marche, il y a toujours une idée neuve à tester ou un point à améliorer. Et si ton envie du moment est simplement de développer ton réseau, c’est un très bon début.</p>
+  </div>
+  <button class="btn" data-go="reserver">Je réserve ma place</button>
+</section>
+
+<!-- COUPS DE POUCE -->
+<section class="view" id="v-entraide" aria-label="Entraide">
+  <div class="hero"><h2 style="font-size:clamp(34px,10vw,46px)">Entre deux rencontres, <em>on s’entraide</em></h2>
+  <p class="lead">Touche l’aide dont tu as besoin, puis choisis le jour et les Cristaux.</p></div>
+  <div id="req-ent"></div>
+  <p class="quote">Celle qui t’aide n’est pas une experte : elle partage simplement ce qu’elle sait faire.</p>
+    <div class="card"><h3>Besoin d’un vrai travail pro ?</h3>
+      <p>Un flyer, une vidéo, des photos : fais appel à une experte. Si c’est son métier, c’est une prestation offerte ou facturée, jamais en Cristaux.</p>
+      <p><span class="soon">Bientôt</span> Les expertes seront ici.</p></div>
+    <div class="card"><h3>Un service du quotidien ?</h3>
+      <p>Imprimer un document, et les autres aides du moment : tout se trouve dans Entre Nous.</p>
+      <a class="btn soft" href="https://mammanzen.github.io/entrenous/" target="_blank" rel="noopener">Aller à Entre Nous</a></div>
+</section>
+
+<!-- RESERVER -->
+<section class="view" id="v-reserver" aria-label="Je réserve ma place">
+  <div class="form" id="inscription">
+    <h2>Je réserve <em>ma place</em></h2>
+    <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+
+    <div class="step" data-s="1">
+      <fieldset><legend>Je cherche</legend>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" id="ch-reseau" value="à développer mon réseau"><span>Développer mon réseau</span></label>
+          <label class="opt"><input type="checkbox" id="ch-clientes" value="des clientes"><span>Clientes</span></label>
+          <label class="opt"><input type="checkbox" id="ch-partenaires" value="des partenaires"><span>Partenaires</span></label>
+          <label class="opt"><input type="checkbox" id="ch-associees" value="une associée"><span>Associée</span></label>
+          <label class="opt"><input type="checkbox" id="ch-conseils" value="des conseils"><span>Conseils</span></label>
+          <label class="opt"><input type="checkbox" id="ch-visibilite" value="de la visibilité"><span>Visibilité</span></label>
+        </div>
+      </fieldset>
+      <div class="nav"><button type="button" class="btn" data-fs="2">Suivant</button></div>
+    </div>
+
+    <div class="step" data-s="2" hidden>
+      <fieldset><legend>La rencontre, pour tout le monde</legend>
+        <p style="font-size:15px;color:#DCEBDD">Tu présentes ton projet en 3 minutes et tu viens t’inspirer : tu écoutes, tu échanges, tu repars avec des contacts et des idées. C’est la même chose pour toutes, dans ton cercle de 3 ou 4 personnes.</p>
+        <p class="kick" style="text-align:left;color:var(--vert-line)">En option</p>
+        <div class="opts big">
+          <label class="opt"><input type="checkbox" id="venir-animer" value="je veux aussi partager mon savoir-faire (1 place par édition)"><span>Je partage aussi mon savoir-faire<small><b>1 seule personne par édition.</b> Tu fais essayer à tout le groupe une séance énergétique, un atelier skincare, du coaching de groupe, un atelier déco, une méthode inédite à Nice… Le groupe te donne des idées pour la lancer ou la développer. Les autres sont libres de rester ou de partir pendant ce moment.</small></span></label>
+        </div>
+        <p class="taken-msg" data-taken hidden>La place « savoir-faire » de cette édition est déjà prise. Ce sera ton tour pour la prochaine, on te prévient avec plaisir.</p>
+      </fieldset>
+      <div class="nav"><button type="button" class="btn back" data-fs="1">Retour</button><button type="button" class="btn" data-fs="3">Suivant</button></div>
+    </div>
+
+    <div class="step" data-s="3" hidden>
+      <div class="field"><label for="prenom">Mon prénom</label><input type="text" id="prenom" autocomplete="given-name"></div>
+      <div class="field"><label for="contact">Mon e-mail ou mon téléphone</label><input type="text" id="contact" autocomplete="email"></div>
+      <div class="field"><label for="activite">Mon activité et ma ville</label><input type="text" id="activite" placeholder="Coach bien-être, Nice"></div>
+      <div class="field"><label for="propose">Ce que je propose</label><input type="text" id="propose" placeholder="Des ateliers de respiration"></div>
+      <div class="nav"><button type="button" class="btn back" data-fs="2">Retour</button><button type="button" class="btn" data-fs="4">Suivant</button></div>
+    </div>
+
+    <div class="step" data-s="4" hidden>
+      <p>Pour composer ton cercle, on a besoin de te connaître. Quelques mots suffisent.</p>
+      <div class="field"><label for="fort">Mon point fort</label><input type="text" id="fort" placeholder="Ce que mes clientes adorent chez moi"></div>
+      <div class="field"><label for="bloque">Ce qui me bloque ou que je veux améliorer</label><input type="text" id="bloque" placeholder="Je n’ai pas encore de vidéo"></div>
+      <div class="field"><label for="cible">À qui je m’adresse</label><input type="text" id="cible" placeholder="Des femmes qui veulent se ressourcer"></div>
+      <label class="check" for="accord"><input type="checkbox" id="accord"><span>J’accepte que mon prénom et mon activité soient partagés avec mon cercle.</span></label>
+      <p class="err" id="erreur" role="alert" hidden></p>
+      <div class="nav"><button type="button" class="btn back" data-fs="3">Retour</button><button type="button" class="btn" id="envoyer">Je m’inscris</button></div>
+    </div>
+
+    <div class="res" id="resultat" hidden>
+      <h3 id="rt">Envoi en cours…</h3>
+      <p id="rp">Un instant.</p>
+      <a class="btn" id="gf" href="#" target="_blank" rel="noopener" hidden>Confirmer mon inscription</a>
+      <a class="btn soft" id="wa" href="#" target="_blank" rel="noopener" style="color:var(--cream);border-color:var(--cream)" hidden>Ou écrire sur WhatsApp</a>
+    </div>
+  </div>
+
+  <details class="faq"><summary>C’est gratuit ?</summary><p>Oui, cette première édition est offerte. Pour la suite, on te préviendra.</p></details>
+  <details class="faq"><summary>Je dois rester jusqu’au bout ?</summary><p>Non. Quand une personne partage son savoir-faire, tu es libre de partir. Si tu restes, tu découvres son projet et tu lui donnes un coup de boost : des idées pour son développement.</p></details>
+  <details class="faq"><summary>Et si personne ne me correspond ?</summary><p>Tu écoutes, tu t’inspires et tu avances sur ton projet.</p></details>
+  <details class="faq"><summary>Aucune date ne me convient ?</summary><p>Dis-le-nous sur WhatsApp : on te met sur la liste d’attente.</p></details>
+  <p class="foot">MAM•MAN•ZEN · Tes réponses servent uniquement à tisser les cercles.</p>
+</section>
+
+</main>
+
+<nav class="tabbar" aria-label="Navigation principale">
+  <ul>
+    <li><button data-go="accueil"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg>Accueil</button></li>
+    <li><button data-go="moment"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4"/></svg>Ton moment</button></li>
+    <li><button data-go="entraide"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg>Entraide</button></li>
+    <li><button data-go="reserver"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Réserver</button></li>
+  </ul>
+</nav>
+
+<script>
+(function(){
+  /* Mets true quand la place « savoir-faire » de l'édition est prise */
+  var PLACE_PRISE=false;
+  var $=function(i){return document.getElementById(i)},all=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  var views=all('.view'),cur='accueil';
+
+  function show(name,sav){
+    if(!$('v-'+name))name='accueil';
+    cur=name;
+    views.forEach(function(v){v.classList.toggle('on',v.id==='v-'+name)});
+    all('[data-go]').forEach(function(b){if(b.closest('.menu')||b.closest('.tabbar')){if(b.getAttribute('data-go')===name)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}});
+    window.scrollTo(0,0);
+    try{history.replaceState(null,'','#'+name)}catch(e){}
+    if(name==='cercle')reveal();
+    if(name==='moment')goStep(0);
+    if(name==='reserver'&&sav&&!PLACE_PRISE)$('venir-animer').checked=true;
+  }
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b){e.preventDefault();show(b.getAttribute('data-go'),b.hasAttribute('data-savoir'))}});
+
+  /* étapes "ton moment" */
+  var S=[
+    ['Tu arrives','On t’accueille et tu trouves ton cercle de 3 ou 4 personnes. Vous discutez un peu. Puis on t’explique pourquoi vous êtes ensemble : ce qui vous rapproche et ce que chacune peut apporter aux autres.','img/ecoute.jpg','Des personnes discutent autour d’une table'],
+    ['Ton moment · 3 min','Ce que tu fais, pour qui, et ce qui te bloque. Chacune du cercle présente son projet à son tour : il faut savoir ce que tu fais pour t’aider. Ensuite, le cercle se défait et on échange tous ensemble pour s’inspirer.','img/parle.jpg','Une entrepreneure présente son projet, les autres l’écoutent'],
+    ['On t’écoute · sans interrompre','Ton cercle de 3 ou 4 personnes t’écoute. Chacune note une idée pour ton projet.','img/ecoute.jpg','Quatre personnes écoutent attentivement, carnets ouverts'],
+    ['Les idées · 10 min','Chacune écrit une idée, un contact ou un coup de pouce pour toi. Une personne par édition fait aussi essayer son savoir-faire. Tu es libre de rester ou de partir. Si tu restes, tu découvres son projet, tu l’analyses et tu lui donnes un coup de boost : des idées pour se lancer ou se développer.','img/idees.jpg','Des mains écrivent des idées sur de petites cartes'],
+    ['Tu repars avec un plan','Le cercle t’offre « L’idée du cercle » : une carte avec ton idée concrète à tester et un mot de chacune. À 15 jours, on fait la mise au point.','img/repars.jpg','Une personne remet des cartes d’idées à celle qui a présenté']
+  ],si=0,dots=$('sdots');
+  S.forEach(function(s,i){var d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Étape '+(i+1));d.addEventListener('click',function(){goStep(i)});dots.appendChild(d);var im=new Image();im.src=s[2]});
+  function goStep(i){
+    si=Math.max(0,Math.min(S.length-1,i));var im=$('simg');
+    im.classList.add('sw');
+    setTimeout(function(){im.src=S[si][2];im.alt=S[si][3];im.classList.remove('sw')},180);
+    $('sb').textContent=si+1;$('sh').textContent=S[si][0];$('sp').textContent=S[si][1];
+    all('button',dots).forEach(function(d,k){if(k===si)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current')});
+    $('sprev').style.visibility=si?'visible':'hidden';
+    $('snext').textContent=si===S.length-1?'Je réserve ma place':'Suivant';
+  }
+  $('sprev').addEventListener('click',function(){goStep(si-1)});
+  $('snext').addEventListener('click',function(){if(si===S.length-1)show('reserver');else goStep(si+1)});
+
+  /* cercle */
+  function reveal(){var li=all('#chain li');li.forEach(function(x){x.classList.remove('in')});li.forEach(function(x,i){setTimeout(function(){x.classList.add('in')},350+i*650)})}
+
+  /* formulaire */
+  function fs(n){all('.step').forEach(function(s){s.hidden=s.dataset.s!=n});$('bar').style.width=(n*25)+'%';$('inscription').scrollIntoView({block:'start'})}
+  all('[data-fs]').forEach(function(b){b.addEventListener('click',function(){fs(b.getAttribute('data-fs'))})});
+  var NUM='33627267756';
+  var FORM='https://docs.google.com/forms/d/e/1FAIpQLSe1ITaxsmv7lp3OKmel5Lw6FVa2w3MOJx4NBWh_phZ_V8jIrA/formResponse';
+  var FORMVIEW=FORM.replace('/formResponse','/viewform');
+  $('envoyer').addEventListener('click',function(){
+    var err=$('erreur'),p=$('prenom').value.trim(),a=$('activite').value.trim();
+    if(!p||!a||!$('contact').value.trim()){err.textContent='Indique ton prénom, ton e-mail ou téléphone, ton activité et ta ville.';err.hidden=false;return}
+    if(!$('accord').checked){err.textContent='Coche la case pour que ton cercle soit tissé.';err.hidden=false;return}
+    err.hidden=true;
+    var ch=all('input[id^="ch-"]:checked').map(function(e){return e.value});
+    var msg=['Bonjour, je m’inscris à la première édition Entre nous, entrepreneurs.',
+      'Prénom : '+p,'Activité et ville : '+a,
+      'Je propose : '+($('propose').value.trim()||'à préciser'),
+      'Mon point fort : '+($('fort').value.trim()||'à préciser'),
+      'Ce qui me bloque ou que je veux améliorer : '+($('bloque').value.trim()||'à préciser'),
+      'Je m’adresse à : '+($('cible').value.trim()||'à préciser'),
+      'Je cherche : '+(ch.join(', ')||'à préciser'),
+      'Je présente mon projet et je viens m’inspirer.'];
+    if($('venir-animer').checked)msg.push('Option : '+$('venir-animer').value+'.');
+    msg.push('J’accepte que mon prénom et mon activité soient partagés avec mon cercle.');
+    var url='https://wa.me/'+NUM+'?text='+encodeURIComponent(msg.join('\n'));
+    $('wa').href=url;
+    var CH={'ch-reseau':'À développer mon réseau','ch-clientes':'Des clientes','ch-partenaires':'Des partenaires','ch-associees':'Une associée','ch-conseils':'Des conseils','ch-visibilite':'De la visibilité'};
+    var q=[];function add(k,v){if(v)q.push('entry.'+k+'='+encodeURIComponent(v))}
+    add('863945927',p);add('768891259',$('contact').value.trim());add('658340154',a);
+    add('1276214255',$('propose').value.trim());add('416515158',$('fort').value.trim());
+    add('1254095638',$('bloque').value.trim());add('390645055',$('cible').value.trim());
+    all('input[id^="ch-"]:checked').forEach(function(e){add('788488209',CH[e.id])});
+    if($('venir-animer').checked)add('1552261924','Je veux aussi partager mon savoir-faire (1 place par édition)');
+    add('964631456','J’accepte que mon prénom et mon activité soient partagés avec mon cercle.');
+    $('gf').href=FORMVIEW+'?usp=pp_url&'+q.join('&');
+    all('.step').forEach(function(s){s.hidden=true});$('bar').style.width='100%';$('resultat').hidden=false;
+    $('rt').textContent='Envoi en cours…';$('rp').textContent='Un instant.';$('gf').hidden=true;$('wa').hidden=true;
+    var body=new URLSearchParams();q.forEach(function(x){var k=x.split('=');body.append(k[0],decodeURIComponent(k[1]))});
+    fetch(FORM,{method:'POST',mode:'no-cors',body:body}).then(function(){
+      $('rt').textContent='Ta place est enregistrée ✓';
+      $('rp').textContent='Merci ! On te recontacte pour confirmer. Tu peux aussi nous écrire sur WhatsApp.';
+      $('wa').hidden=false;
+    }).catch(function(){
+      $('rt').textContent='Dernière étape';
+      $('rp').textContent='L’envoi n’a pas abouti. Touche le bouton, puis « Envoyer » sur la page Google.';
+      $('gf').hidden=false;$('wa').hidden=false;
+    });
+  });
+
+  /* place savoir-faire */
+  if(PLACE_PRISE){
+    var r=$('venir-animer');r.disabled=true;r.checked=false;r.parentNode.classList.add('off');
+    all('[data-taken]').forEach(function(e){e.hidden=false});
+    all('[data-free]').forEach(function(e){e.hidden=true});
+  }
+  /* demandes d'aide */
+  var REQ=[
+    ['Relecture d’un courrier à un fournisseur',20,'On lit et on écrit ensemble. Ce n’est pas un conseil juridique, fiscal ou comptable.'],
+    ['Dépôt de flyers chez des commerçants',30,''],
+    ['Prêt d’une table et de chaises pour un stand',15,'Rendu en bon état. En cas de casse, on s’arrange ensemble.'],
+    ['Explication d’une appli à télécharger et utiliser',30,''],
+    ['Préparation d’un atelier ou d’un événement',60,'Installer la salle, la table, les boissons.'],
+    ['Filmer mon atelier',45,'Une personne tient la caméra pendant que tu animes. Ce n’est pas une vidéaste : elle aide, c’est tout. Préviens les personnes filmées.'],
+    ['Impression de documents',15,'']
+  ];
+  function buildAide(c){
+    c.innerHTML='<div class="opts"></div><div class="sheet" hidden><h3></h3><p class="note"></p><div class="field2 own" hidden><label>Ma demande</label><input type="text" class="f-t" placeholder="Ce dont tu as besoin"></div><div class="field2"><label>Jour</label><input type="date" class="f-d"></div><div class="field2"><label>Heure</label><input type="time" class="f-h" value="14:00"></div><div class="field2"><label>Cristaux que tu offres</label><input type="number" class="f-c" min="5" step="5" inputmode="numeric"></div><p class="err" hidden>Choisis un jour.</p><button class="btn" type="button">Envoyer ma demande</button><button class="btn soft back" type="button">Retour</button></div><div class="wait" hidden><h3>Demande envoyée ✓</h3><p class="w-t"></p><p>On attend qu’une personne y réponde. Tu seras prévenue.</p><button class="btn soft again" type="button">Nouvelle demande</button></div>';
+    var o=c.querySelector('.opts'),sh=c.querySelector('.sheet'),w=c.querySelector('.wait'),cur=null;
+    REQ.concat([['Autre aide',30,'',1]]).forEach(function(r){var b=document.createElement('button');b.type='button';b.className='opt'+(r[3]?' mine':'');b.innerHTML='<span></span><em>Demander ›</em>';b.firstChild.textContent=r[0];b.addEventListener('click',function(){open(r)});o.appendChild(b)});
+    function open(r){cur=r;o.hidden=true;sh.hidden=false;sh.querySelector('h3').textContent=r[3]?'Ma demande':r[0];sh.querySelector('.own').hidden=!r[3];var n=sh.querySelector('.note');n.textContent=r[2]||'';n.hidden=!r[2];sh.querySelector('.f-t').value='';sh.querySelector('.f-c').value=r[1];var d=sh.querySelector('.f-d');d.value='';d.min=new Date().toISOString().slice(0,10);sh.querySelector('.err').hidden=true}
+    function back(){sh.hidden=true;w.hidden=true;o.hidden=false}
+    sh.querySelector('.back').addEventListener('click',back);
+    c.querySelector('.again').addEventListener('click',back);
+    sh.querySelector('.btn').addEventListener('click',function(){
+      var d=sh.querySelector('.f-d').value,t=cur[3]?sh.querySelector('.f-t').value.trim():cur[0],er=sh.querySelector('.err');
+      if(!t){er.textContent='Écris ta demande.';er.hidden=false;return}
+      if(!d){er.textContent='Choisis un jour.';er.hidden=false;return}
+      var p=d.split('-');
+      c.querySelector('.w-t').textContent=t+' · '+p[2]+'/'+p[1]+' à '+sh.querySelector('.f-h').value+' · '+sh.querySelector('.f-c').value+' Cristaux';
+      sh.hidden=true;w.hidden=false;
+    });
+  }
+  buildAide($('req-ent'));
+
+  var h=(location.hash||'').slice(1);show(h||'accueil');
+})();
+</script>
+
+</body>
+</html>
