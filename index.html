@@ -345,10 +345,13 @@ details.faq p{padding:0 18px 16px;color:#5b4a45;font-size:15px}
 
     <div class="step" data-s="3" hidden>
       <div class="field"><label for="prenom">Mon prénom</label><input type="text" id="prenom" autocomplete="given-name"></div>
-      <div class="field"><label for="contact">Mon e-mail ou mon téléphone</label><input type="text" id="contact" autocomplete="email"></div>
+      <div class="field"><label for="nom">Mon nom</label><input type="text" id="nom" autocomplete="family-name"></div>
+      <div class="field"><label for="email">Mon e-mail</label><input type="email" id="email" autocomplete="email" inputmode="email" placeholder="prenom@mail.com"></div>
+      <div class="field"><label for="tel">Mon téléphone</label><input type="tel" id="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78"></div>
       <div class="field"><label for="activite">Mon activité et ma ville</label><input type="text" id="activite" placeholder="Coach bien-être, Nice"></div>
       <div class="field"><label for="propose">Ce que je propose</label><input type="text" id="propose" placeholder="Des ateliers de respiration"></div>
-      <div class="nav"><button type="button" class="btn back" data-fs="2">Retour</button><button type="button" class="btn" data-fs="4">Suivant</button></div>
+      <div class="nav"><button type="button" class="btn back" data-fs="2">Retour</button><button type="button" class="btn" id="to4">Suivant</button></div>
+      <p class="err" id="erreur3" hidden></p>
     </div>
 
     <div class="step" data-s="4" hidden>
@@ -356,6 +359,7 @@ details.faq p{padding:0 18px 16px;color:#5b4a45;font-size:15px}
       <div class="field"><label for="fort">Mon point fort</label><input type="text" id="fort" placeholder="Ce que mes clientes adorent chez moi"></div>
       <div class="field"><label for="bloque">Ce qui me bloque ou que je veux améliorer</label><input type="text" id="bloque" placeholder="Je n’ai pas encore de vidéo"></div>
       <div class="field"><label for="cible">À qui je m’adresse</label><input type="text" id="cible" placeholder="Des femmes qui veulent se ressourcer"></div>
+      <label class="check" for="news"><input type="checkbox" id="news"><span>Je veux recevoir la newsletter et les aides par e-mail. <small>(facultatif)</small></span></label>
       <label class="check" for="accord"><input type="checkbox" id="accord"><span>J’accepte que mon prénom et mon activité soient partagés avec mon cercle.</span></label>
       <p class="err" id="erreur" role="alert" hidden></p>
       <div class="nav"><button type="button" class="btn back" data-fs="3">Retour</button><button type="button" class="btn" id="envoyer">Je m’inscris</button></div>
@@ -434,17 +438,34 @@ details.faq p{padding:0 18px 16px;color:#5b4a45;font-size:15px}
   /* formulaire */
   function fs(n){all('.step').forEach(function(s){s.hidden=s.dataset.s!=n});$('bar').style.width=(n*25)+'%';$('inscription').scrollIntoView({block:'start'})}
   all('[data-fs]').forEach(function(b){b.addEventListener('click',function(){fs(b.getAttribute('data-fs'))})});
+  function check(){
+    var p=$('prenom').value.trim(),n=$('nom').value.trim(),e=$('email').value.trim(),t=$('tel').value.replace(/[\s.\-]/g,''),a=$('activite').value.trim();
+    if(!p||!n)return 'Indique ton prénom et ton nom.';
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e))return 'Vérifie ton adresse e-mail : il manque quelque chose.';
+    t=t.replace(/^(\+33|0033)/,'0');
+    if(!/^0[1-9]\d{8}$/.test(t)){
+      if(!/^\d+$/.test(t))return 'Vérifie ton numéro : seulement des chiffres.';
+      if(t.length<10)return 'Il manque un chiffre à ton numéro de téléphone.';
+      if(t.length>10)return 'Il y a un chiffre en trop dans ton numéro.';
+      return 'Vérifie ton numéro de téléphone.';
+    }
+    if(!a)return 'Indique ton activité et ta ville.';
+    return '';
+  }
+  $('to4').addEventListener('click',function(){var m=check(),er=$('erreur3');if(m){er.textContent=m;er.hidden=false}else{er.hidden=true;fs(4)}});
   var NUM='33627267756';
   var FORM='https://docs.google.com/forms/d/e/1FAIpQLSe1ITaxsmv7lp3OKmel5Lw6FVa2w3MOJx4NBWh_phZ_V8jIrA/formResponse';
   var FORMVIEW=FORM.replace('/formResponse','/viewform');
   $('envoyer').addEventListener('click',function(){
     var err=$('erreur'),p=$('prenom').value.trim(),a=$('activite').value.trim();
-    if(!p||!a||!$('contact').value.trim()){err.textContent='Indique ton prénom, ton e-mail ou téléphone, ton activité et ta ville.';err.hidden=false;return}
+    var bad=check();if(bad){err.textContent=bad;err.hidden=false;return}
+    var dej='';try{dej=localStorage.getItem('mmz-ent')}catch(e){}
+    if(dej){err.textContent='Tu es déjà inscrite depuis cet appareil. Pour modifier, écris-nous sur WhatsApp.';err.hidden=false;return}
     if(!$('accord').checked){err.textContent='Coche la case pour que ton cercle soit tissé.';err.hidden=false;return}
     err.hidden=true;
     var ch=all('input[id^="ch-"]:checked').map(function(e){return e.value});
     var msg=['Bonjour, je m’inscris à la première édition Entre nous, entrepreneurs.',
-      'Prénom : '+p,'Activité et ville : '+a,
+      'Nom : '+p+' '+$('nom').value.trim(),'E-mail : '+$('email').value.trim(),'Téléphone : '+$('tel').value.trim(),'Activité et ville : '+a,
       'Je propose : '+($('propose').value.trim()||'à préciser'),
       'Mon point fort : '+($('fort').value.trim()||'à préciser'),
       'Ce qui me bloque ou que je veux améliorer : '+($('bloque').value.trim()||'à préciser'),
@@ -457,7 +478,7 @@ details.faq p{padding:0 18px 16px;color:#5b4a45;font-size:15px}
     $('wa').href=url;
     var CH={'ch-reseau':'À développer mon réseau','ch-clientes':'Des clientes','ch-partenaires':'Des partenaires','ch-associees':'Une associée','ch-conseils':'Des conseils','ch-visibilite':'De la visibilité'};
     var q=[];function add(k,v){if(v)q.push('entry.'+k+'='+encodeURIComponent(v))}
-    add('863945927',p);add('768891259',$('contact').value.trim());add('658340154',a);
+    add('863945927',p);add('461472698',$('nom').value.trim());add('768891259',$('email').value.trim());add('1524504270',$('tel').value.trim());add('658340154',a);if($('news').checked)add('1991499980','Je veux recevoir la newsletter et les aides de MAM•MAN•ZEN par e-mail.');
     add('1276214255',$('propose').value.trim());add('416515158',$('fort').value.trim());
     add('1254095638',$('bloque').value.trim());add('390645055',$('cible').value.trim());
     all('input[id^="ch-"]:checked').forEach(function(e){add('788488209',CH[e.id])});
@@ -467,7 +488,9 @@ details.faq p{padding:0 18px 16px;color:#5b4a45;font-size:15px}
     all('.step').forEach(function(s){s.hidden=true});$('bar').style.width='100%';$('resultat').hidden=false;
     $('rt').textContent='Envoi en cours…';$('rp').textContent='Un instant.';$('gf').hidden=true;$('wa').hidden=true;
     var body=new URLSearchParams();q.forEach(function(x){var k=x.split('=');body.append(k[0],decodeURIComponent(k[1]))});
+    $('envoyer').disabled=true;
     fetch(FORM,{method:'POST',mode:'no-cors',body:body}).then(function(){
+      try{localStorage.setItem('mmz-ent',$('email').value.trim().toLowerCase())}catch(e){}
       $('rt').textContent='Ta place est enregistrée ✓';
       $('rp').textContent='Merci ! On te recontacte pour confirmer. Tu peux aussi nous écrire sur WhatsApp.';
       $('wa').hidden=false;
