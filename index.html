@@ -219,7 +219,8 @@ details.faq p{padding:0 18px 16px;color:#5b4a45;font-size:15px}
 .opt.mine{background:var(--vert-pale);color:var(--vert);border-color:var(--vert-line)}
 .sheet,.wait{background:var(--cream);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px;margin-top:12px}
 .field2[hidden],.sheet[hidden],.wait[hidden],.opts[hidden],.srch[hidden]{display:none}
-.crs{display:flex;gap:8px}.crs button{flex:1;min-height:48px;border-radius:999px;border:1px solid rgba(106,68,63,.25);background:var(--cream);font:500 16px var(--sans);color:inherit}.crs button.on{background:var(--vert,#41554A);color:#fff;border-color:var(--vert,#41554A)}
+.crs{display:flex;gap:8px}.crs button{flex:1;min-height:48px;border-radius:999px;border:1px solid rgba(106,68,63,.25);background:var(--cream);font:500 16px var(--sans);color:inherit}.crs .plus{flex:1.2}.f-m{margin-top:8px;width:100%}
+.crs button.on{background:var(--vert,#41554A);color:#fff;border-color:var(--vert,#41554A)}
 .sheet h3,.wait h3{margin:0;font:400 24px var(--serif)}
 .err{color:#9A4F60;font-size:14px;margin:0}
 .soon{font:600 10px var(--sans);letter-spacing:.16em;background:var(--rose);color:var(--mauve);border-radius:999px;padding:3px 9px;margin-right:6px;text-transform:uppercase}
@@ -520,11 +521,11 @@ details.faq p{padding:0 18px 16px;color:#5b4a45;font-size:15px}
   ];
   var AIDE='https://docs.google.com/forms/d/e/1FAIpQLSdiaYyXyCgMsrzesdCpiLCLUwwMLmXGM4X1HSuc4l524-HPGg/formResponse';
   function buildAide(c){
-    c.innerHTML='<div class="opts"></div><div class="sheet" hidden><h3></h3><p class="note"></p><div class="field2"><label>Mon prénom</label><input type="text" class="f-p" autocomplete="given-name"></div><div class="field2"><label>Mon e-mail</label><input type="email" class="f-e" autocomplete="email" inputmode="email"></div><div class="field2"><label>Jour</label><input type="date" class="f-d"></div><div class="field2"><label>Heure</label><input type="time" class="f-h" value="14:00"></div><div class="field2"><label>Cristaux que tu offres</label><div class="crs"><button type="button" data-c="15">15</button><button type="button" data-c="30">30</button><button type="button" data-c="60">60</button></div><p class="note">1 Cristal = 1 minute</p><input type="hidden" class="f-c"></div><p class="err" hidden>Choisis un jour.</p><button class="btn" type="button">Envoyer ma demande</button><button class="btn soft back" type="button">Retour</button></div><div class="wait" hidden><h3>Demande enregistrée ✓</h3><p class="w-t"></p><p>On cherche une personne pour t’aider. Tu seras prévenue par e-mail.</p><button class="btn soft again" type="button">Nouvelle demande</button></div>';
+    c.innerHTML='<div class="opts"></div><div class="sheet" hidden><h3></h3><p class="note"></p><div class="field2"><label>Mon prénom</label><input type="text" class="f-p" autocomplete="given-name"></div><div class="field2"><label>Mon e-mail</label><input type="email" class="f-e" autocomplete="email" inputmode="email"></div><div class="field2"><label>Jour</label><input type="date" class="f-d"></div><div class="field2"><label>Heure</label><input type="time" class="f-h" value="14:00"></div><div class="field2"><label>Cristaux que tu offres</label><div class="crs"><button type="button" data-c="15">15</button><button type="button" data-c="30">30</button><button type="button" data-c="60">60</button><button type="button" data-c="0" class="plus">Plus</button></div><input type="number" class="f-m" min="75" step="15" inputmode="numeric" placeholder="Combien de Cristaux ? (ex. 120)" hidden><p class="note">1 Cristal = 1 minute</p><input type="hidden" class="f-c"></div><p class="err" hidden>Choisis un jour.</p><button class="btn" type="button">Envoyer ma demande</button><button class="btn soft back" type="button">Retour</button></div><div class="wait" hidden><h3>Demande enregistrée ✓</h3><p class="w-t"></p><p>On cherche une personne pour t’aider. Tu seras prévenue par e-mail.</p><button class="btn soft again" type="button">Nouvelle demande</button></div>';
     var o=c.querySelector('.opts'),sh=c.querySelector('.sheet'),w=c.querySelector('.wait'),cur=null;
     REQ.forEach(function(r){var b=document.createElement('button');b.type='button';b.className='opt'+(r[3]?' mine':'');b.innerHTML='<span></span><em>Demander ›</em>';b.firstChild.textContent=r[0];b.addEventListener('click',function(){open(r)});o.appendChild(b)});
-    function setC(v){sh.querySelector('.f-c').value=v;sh.querySelectorAll('.crs button').forEach(function(b){b.classList.toggle('on',+b.dataset.c===v)})}
-    sh.querySelectorAll('.crs button').forEach(function(b){b.addEventListener('click',function(){setC(+b.dataset.c)})});
+    var fm=sh.querySelector('.f-m');function setC(v){fm.hidden=true;fm.value='';sh.querySelector('.f-c').value=v;sh.querySelectorAll('.crs button').forEach(function(b){b.classList.toggle('on',+b.dataset.c===v&&v>0)})}
+    sh.querySelectorAll('.crs button').forEach(function(b){b.addEventListener('click',function(){if(b.dataset.c==='0'){setC(0);b.classList.add('on');fm.hidden=false;fm.focus()}else setC(+b.dataset.c)})});
     function open(r){cur=r;o.hidden=true;sh.hidden=false;sh.querySelector('h3').textContent=r[0];var n=sh.querySelector('.note');n.textContent=r[2]||'';n.hidden=!r[2];setC(r[1]);var d=sh.querySelector('.f-d');d.value='';d.min=new Date().toISOString().slice(0,10);sh.querySelector('.err').hidden=true;var id={};try{id=JSON.parse(localStorage.getItem('mmz-id')||'{}')}catch(e){}sh.querySelector('.f-p').value=id.p||'';sh.querySelector('.f-e').value=id.e||''}
     function back(){sh.hidden=true;w.hidden=true;o.hidden=false}
     sh.querySelector('.back').addEventListener('click',back);
@@ -533,10 +534,11 @@ details.faq p{padding:0 18px 16px;color:#5b4a45;font-size:15px}
       var d=sh.querySelector('.f-d').value,t=cur[0],er=sh.querySelector('.err');
       if(!t){er.textContent='Écris ta demande.';er.hidden=false;return}
       if(!d){er.textContent='Choisis un jour.';er.hidden=false;return}
+      var crv=fm.hidden?sh.querySelector('.f-c').value:parseInt(fm.value,10);if(!(crv>0)){er.textContent='Indique combien de Cristaux.';er.hidden=false;return}
       var pr=sh.querySelector('.f-p').value.trim(),em=sh.querySelector('.f-e').value.trim();
       if(!pr){er.textContent='Écris ton prénom.';er.hidden=false;return}
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){er.textContent='Vérifie ton e-mail.';er.hidden=false;return}
-      var p=d.split('-'),hh=sh.querySelector('.f-h').value,cr=sh.querySelector('.f-c').value,btn=sh.querySelector('.btn');
+      var p=d.split('-'),hh=sh.querySelector('.f-h').value,cr=fm.hidden?sh.querySelector('.f-c').value:String(parseInt(fm.value,10)||''),btn=sh.querySelector('.btn');
       var b=new URLSearchParams();b.append('entry.1338414956',pr);b.append('entry.347046741',em);b.append('entry.676624839',t);b.append('entry.1524459102',p[2]+'/'+p[1]+'/'+p[0]);b.append('entry.378733905',hh);b.append('entry.546224643',cr);
       er.hidden=true;btn.disabled=true;btn.textContent='Envoi…';
       fetch(AIDE,{method:'POST',mode:'no-cors',body:b}).then(function(){
