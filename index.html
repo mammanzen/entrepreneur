@@ -219,6 +219,7 @@ details.faq p{padding:0 18px 16px;color:#5b4a45;font-size:15px}
 .opt.mine{background:var(--vert-pale);color:var(--vert);border-color:var(--vert-line)}
 .sheet,.wait{background:var(--cream);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px;margin-top:12px}
 .field2[hidden],.sheet[hidden],.wait[hidden],.opts[hidden],.srch[hidden]{display:none}
+.crs{display:flex;gap:8px}.crs button{flex:1;min-height:48px;border-radius:999px;border:1px solid rgba(106,68,63,.25);background:var(--cream);font:500 16px var(--sans);color:inherit}.crs button.on{background:var(--vert,#41554A);color:#fff;border-color:var(--vert,#41554A)}
 .sheet h3,.wait h3{margin:0;font:400 24px var(--serif)}
 .err{color:#9A4F60;font-size:14px;margin:0}
 .soon{font:600 10px var(--sans);letter-spacing:.16em;background:var(--rose);color:var(--mauve);border-radius:999px;padding:3px 9px;margin-right:6px;text-transform:uppercase}
@@ -509,25 +510,27 @@ details.faq p{padding:0 18px 16px;color:#5b4a45;font-size:15px}
   }
   /* demandes d'aide */
   var REQ=[
-    ['Relecture d’un courrier à un fournisseur',20,'On lit et on écrit ensemble. Ce n’est pas un conseil juridique, fiscal ou comptable.'],
+    ['Relecture d’un courrier à un fournisseur',15,'On lit et on écrit ensemble. Ce n’est pas un conseil juridique, fiscal ou comptable.'],
     ['Dépôt de flyers chez des commerçants',30,''],
     ['Prêt d’une table et de chaises pour un stand',15,'Rendu en bon état. En cas de casse, on s’arrange ensemble.'],
     ['Explication d’une appli à télécharger et utiliser',30,''],
     ['Préparation d’un atelier ou d’un événement',60,'Installer la salle, la table, les boissons.'],
-    ['Filmer mon atelier',45,'Une personne tient la caméra pendant que tu animes. Ce n’est pas une vidéaste : elle aide, c’est tout. Préviens les personnes filmées.'],
+    ['Filmer mon atelier',60,'Une personne tient la caméra pendant que tu animes. Ce n’est pas une vidéaste : elle aide, c’est tout. Préviens les personnes filmées.'],
     ['Impression de documents',15,'']
   ];
   var AIDE='https://docs.google.com/forms/d/e/1FAIpQLSdiaYyXyCgMsrzesdCpiLCLUwwMLmXGM4X1HSuc4l524-HPGg/formResponse';
   function buildAide(c){
-    c.innerHTML='<div class="opts"></div><div class="sheet" hidden><h3></h3><p class="note"></p><div class="field2 own" hidden><label>Ma demande</label><input type="text" class="f-t" placeholder="Ce dont tu as besoin"></div><div class="field2"><label>Mon prénom</label><input type="text" class="f-p" autocomplete="given-name"></div><div class="field2"><label>Mon e-mail</label><input type="email" class="f-e" autocomplete="email" inputmode="email"></div><div class="field2"><label>Jour</label><input type="date" class="f-d"></div><div class="field2"><label>Heure</label><input type="time" class="f-h" value="14:00"></div><div class="field2"><label>Cristaux que tu offres</label><input type="number" class="f-c" min="5" step="5" inputmode="numeric"></div><p class="err" hidden>Choisis un jour.</p><button class="btn" type="button">Envoyer ma demande</button><button class="btn soft back" type="button">Retour</button></div><div class="wait" hidden><h3>Demande enregistrée ✓</h3><p class="w-t"></p><p>On cherche une personne pour t’aider. Tu seras prévenue par e-mail.</p><button class="btn soft again" type="button">Nouvelle demande</button></div>';
+    c.innerHTML='<div class="opts"></div><div class="sheet" hidden><h3></h3><p class="note"></p><div class="field2"><label>Mon prénom</label><input type="text" class="f-p" autocomplete="given-name"></div><div class="field2"><label>Mon e-mail</label><input type="email" class="f-e" autocomplete="email" inputmode="email"></div><div class="field2"><label>Jour</label><input type="date" class="f-d"></div><div class="field2"><label>Heure</label><input type="time" class="f-h" value="14:00"></div><div class="field2"><label>Cristaux que tu offres</label><div class="crs"><button type="button" data-c="15">15</button><button type="button" data-c="30">30</button><button type="button" data-c="60">60</button></div><p class="note">1 Cristal = 1 minute</p><input type="hidden" class="f-c"></div><p class="err" hidden>Choisis un jour.</p><button class="btn" type="button">Envoyer ma demande</button><button class="btn soft back" type="button">Retour</button></div><div class="wait" hidden><h3>Demande enregistrée ✓</h3><p class="w-t"></p><p>On cherche une personne pour t’aider. Tu seras prévenue par e-mail.</p><button class="btn soft again" type="button">Nouvelle demande</button></div>';
     var o=c.querySelector('.opts'),sh=c.querySelector('.sheet'),w=c.querySelector('.wait'),cur=null;
-    REQ.concat([['Autre aide',30,'',1]]).forEach(function(r){var b=document.createElement('button');b.type='button';b.className='opt'+(r[3]?' mine':'');b.innerHTML='<span></span><em>Demander ›</em>';b.firstChild.textContent=r[0];b.addEventListener('click',function(){open(r)});o.appendChild(b)});
-    function open(r){cur=r;o.hidden=true;sh.hidden=false;sh.querySelector('h3').textContent=r[3]?'Ma demande':r[0];sh.querySelector('.own').hidden=!r[3];var n=sh.querySelector('.note');n.textContent=r[2]||'';n.hidden=!r[2];sh.querySelector('.f-t').value='';sh.querySelector('.f-c').value=r[1];var d=sh.querySelector('.f-d');d.value='';d.min=new Date().toISOString().slice(0,10);sh.querySelector('.err').hidden=true;var id={};try{id=JSON.parse(localStorage.getItem('mmz-id')||'{}')}catch(e){}sh.querySelector('.f-p').value=id.p||'';sh.querySelector('.f-e').value=id.e||''}
+    REQ.forEach(function(r){var b=document.createElement('button');b.type='button';b.className='opt'+(r[3]?' mine':'');b.innerHTML='<span></span><em>Demander ›</em>';b.firstChild.textContent=r[0];b.addEventListener('click',function(){open(r)});o.appendChild(b)});
+    function setC(v){sh.querySelector('.f-c').value=v;sh.querySelectorAll('.crs button').forEach(function(b){b.classList.toggle('on',+b.dataset.c===v)})}
+    sh.querySelectorAll('.crs button').forEach(function(b){b.addEventListener('click',function(){setC(+b.dataset.c)})});
+    function open(r){cur=r;o.hidden=true;sh.hidden=false;sh.querySelector('h3').textContent=r[0];var n=sh.querySelector('.note');n.textContent=r[2]||'';n.hidden=!r[2];setC(r[1]);var d=sh.querySelector('.f-d');d.value='';d.min=new Date().toISOString().slice(0,10);sh.querySelector('.err').hidden=true;var id={};try{id=JSON.parse(localStorage.getItem('mmz-id')||'{}')}catch(e){}sh.querySelector('.f-p').value=id.p||'';sh.querySelector('.f-e').value=id.e||''}
     function back(){sh.hidden=true;w.hidden=true;o.hidden=false}
     sh.querySelector('.back').addEventListener('click',back);
     c.querySelector('.again').addEventListener('click',back);
     sh.querySelector('.btn').addEventListener('click',function(){
-      var d=sh.querySelector('.f-d').value,t=cur[3]?sh.querySelector('.f-t').value.trim():cur[0],er=sh.querySelector('.err');
+      var d=sh.querySelector('.f-d').value,t=cur[0],er=sh.querySelector('.err');
       if(!t){er.textContent='Écris ta demande.';er.hidden=false;return}
       if(!d){er.textContent='Choisis un jour.';er.hidden=false;return}
       var pr=sh.querySelector('.f-p').value.trim(),em=sh.querySelector('.f-e').value.trim();
